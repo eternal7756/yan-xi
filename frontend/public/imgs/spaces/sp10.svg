@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D174D"/><stop offset="1" stop-color="#DB2777"/></linearGradient></defs>
+  <rect width="400" height="280" fill="url(#g)"/>
+  <circle cx="200" cy="110" r="54" fill="rgba(255,255,255,0.16)"/>
+  <text x="200" y="128" font-size="62" text-anchor="middle" dominant-baseline="middle">🎥</text>
+  <text x="200" y="206" font-size="30" font-weight="800" text-anchor="middle" fill="#ffffff" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">录播教室</text>
+  <text x="200" y="238" font-size="16" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">高清摄像 · 直播</text>
+  <text x="20" y="40" font-size="15" font-weight="700" fill="rgba(255,255,255,0.9)" font-family="-apple-system,Segoe UI,sans-serif">研席</text>
+</svg>

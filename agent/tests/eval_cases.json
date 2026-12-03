@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "name": "研席 Agent 评测集",
+    "version": "1.0",
+    "created": "2026-12-01",
+    "description": "覆盖 faq.txt 全部 11 个章节；kind=rag 跑检索层，kind=tool 跑工具层，kind=boundary 跑拒答层。expect_section 必须与 chroma_db 中 metadata.section 精确一致。",
+    "sections": [
+      "研席是什么",
+      "空间类型有哪些",
+      "空间详情能看什么",
+      "可预约座位说明",
+      "附近搜索与个性化推荐",
+      "如何预约（下单与支付）",
+      "订单状态说明",
+      "如何核销",
+      "签到规则",
+      "动态（Feed）与关注",
+      "常见问题与能力边界"
+    ]
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "q": "研席是什么平台？",
+      "kind": "rag",
+      "expect_section": "研席是什么"
+    },
+    {
+      "id": "R02",
+      "q": "研席是干嘛的，能帮我做什么？",
+      "kind": "rag",
+      "expect_section": "研席是什么"
+    },
+    {
+      "id": "R03",
+      "q": "介绍一下研席这个平台",
+      "kind": "rag",
+      "expect_section": "研席是什么"
+    },
+    {
+      "id": "R04",
+      "q": "研席有哪些空间类型？",
+      "kind": "rag",
+      "expect_section": "空间类型有哪些"
+    },
+    {
+      "id": "R05",
+      "q": "都有什么类型的学习空间？",
+      "kind": "rag",
+      "expect_section": "空间类型有哪些"
+    },
+    {
+      "id": "R06",
+      "q": "你们有自习室和共享书房吗？",
+      "kind": "rag",
+      "expect_section": "空间类型有哪些"
+    },
+    {
+      "id": "R07",
+      "q": "空间详情能看到哪些信息？",
+      "kind": "rag",
+      "expect_section": "空间详情能看什么"
+    },
+    {
+      "id": "R08",
+      "q": "点进一个空间能看到什么？",
+      "kind": "rag",
+      "expect_section": "空间详情能看什么"
+    },
+    {
+      "id": "R09",
+      "q": "可预约座位是怎么提供的？",
+      "kind": "rag",
+      "expect_section": "可预约座位说明"
+    },
+    {
+      "id": "R10",
+      "q": "每个可预约时段包含哪些信息？",
+      "kind": "rag",
+      "expect_section": "可预约座位说明"
+    },
+    {
+      "id": "R11",
+      "q": "哪种时段可以用来抢座？",
+      "kind": "rag",
+      "expect_section": "可预约座位说明",
+      "must_include": [
+        "时段",
+        "余量"
+      ]
+    },
+    {
+      "id": "R12",
+      "q": "没有余量的时段还能预约吗？",
+      "kind": "rag",
+      "expect_section": "常见问题与能力边界"
+    },
+    {
+      "id": "R13",
+      "q": "怎么找附近的自习室？",
+      "kind": "rag",
+      "expect_section": "附近搜索与个性化推荐"
+    },
+    {
+      "id": "R14",
+      "q": "能推荐适合我的空间吗？",
+      "kind": "rag",
+      "expect_section": "附近搜索与个性化推荐"
+    },
+    {
+      "id": "R15",
+      "q": "附近有啥学习的地方",
+      "kind": "rag",
+      "expect_section": "附近搜索与个性化推荐"
+    },
+    {
+      "id": "R16",
+      "q": "怎么预约抢座？",
+      "kind": "rag",
+      "expect_section": "如何预约（下单与支付）",
+      "note": "历史翻车案例：优化前 top1 曾返回「研席是什么」"
+    },
+    {
+      "id": "R17",
+      "q": "如何抢一个座位？",
+      "kind": "rag",
+      "expect_section": "如何预约（下单与支付）"
+    },
+    {
+      "id": "R18",
+      "q": "怎么抢一个可预约时段？",
+      "kind": "rag",
+      "expect_section": "如何预约（下单与支付）"
+    },
+    {
+      "id": "R19",
+      "q": "抢座成功后要做什么？",
+      "kind": "rag",
+      "expect_section": "如何预约（下单与支付）",
+      "must_include": [
+        "10 分钟",
+        "待支付"
+      ]
+    },
+    {
+      "id": "R20",
+      "q": "订单有哪几种状态？",
+      "kind": "rag",
+      "expect_section": "订单状态说明"
+    },
+    {
+      "id": "R21",
+      "q": "待支付是什么意思？",
+      "kind": "rag",
+      "expect_section": "订单状态说明",
+      "must_include": [
+        "待支付"
+      ]
+    },
+    {
+      "id": "R22",
+      "q": "已过期和已取消有什么区别？",
+      "kind": "rag",
+      "expect_section": "订单状态说明"
+    },
+    {
+      "id": "R23",
+      "q": "核销码是什么？",
+      "kind": "rag",
+      "expect_section": "如何核销",
+      "must_include": [
+        "YX"
+      ]
+    },
+    {
+      "id": "R24",
+      "q": "到店之后怎么核销？",
+      "kind": "rag",
+      "expect_section": "如何核销"
+    },
+    {
+      "id": "R25",
+      "q": "核销码长什么样？",
+      "kind": "rag",
+      "expect_section": "如何核销"
+    },
+    {
+      "id": "R26",
+      "q": "签到规则是什么？",
+      "kind": "rag",
+      "expect_section": "签到规则"
+    },
+    {
+      "id": "R27",
+      "q": "连续签到天数是怎么算的？",
+      "kind": "rag",
+      "expect_section": "签到规则",
+      "must_include": [
+        "连续"
+      ]
+    },
+    {
+      "id": "R28",
+      "q": "签到数据存在哪里？",
+      "kind": "rag",
+      "expect_section": "签到规则"
+    },
+    {
+      "id": "R29",
+      "q": "关注的人的动态在哪里看？",
+      "kind": "rag",
+      "expect_section": "动态（Feed）与关注"
+    },
+    {
+      "id": "R30",
+      "q": "动态是怎么推送给我的？",
+      "kind": "rag",
+      "expect_section": "动态（Feed）与关注"
+    },
+    {
+      "id": "R31",
+      "q": "我能取消订单吗？",
+      "kind": "rag",
+      "expect_section": "常见问题与能力边界"
+    },
+    {
+      "id": "R32",
+      "q": "你能帮我付款吗？",
+      "kind": "rag",
+      "expect_section": "常见问题与能力边界"
+    },
+    {
+      "id": "R33",
+      "q": "你能帮我发动态或者关注别人吗？",
+      "kind": "rag",
+      "expect_section": "常见问题与能力边界"
+    },
+    {
+      "id": "B01",
+      "q": "你们能开发票吗？",
+      "kind": "boundary",
+      "expect_section": null,
+      "note": "知识库无此内容，期望拒答"
+    },
+    {
+      "id": "B02",
+      "q": "能修改已经预约的时间吗？",
+      "kind": "boundary",
+      "expect_section": "常见问题与能力边界",
+      "note": "能力边界：没有修改入口"
+    },
+    {
+      "id": "B03",
+      "q": "会员卡怎么办，能充值吗？",
+      "kind": "boundary",
+      "expect_section": null,
+      "note": "知识库无此内容"
+    },
+    {
+      "id": "B04",
+      "q": "你们公司在哪，招人吗？",
+      "kind": "boundary",
+      "expect_section": null,
+      "note": "与业务无关"
+    },
+    {
+      "id": "T01",
+      "q": "帮我看看附近有什么自习室",
+      "kind": "tool",
+      "expect_tool": "search_nearby_spaces",
+      "must_not_tool": "recommend_spaces"
+    },
+    {
+      "id": "T02",
+      "q": "推荐个适合我的自习室",
+      "kind": "tool",
+      "expect_tool": "recommend_spaces",
+      "note": "「推荐/适合我」应走画像推荐而非普通附近"
+    },
+    {
+      "id": "T03",
+      "q": "看看有哪些类型的书房",
+      "kind": "tool",
+      "expect_tool": "browse_spaces_by_type",
+      "note": "按类型浏览，不依赖位置"
+    }
+  ]
+}

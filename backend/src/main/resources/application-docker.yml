@@ -1,0 +1,33 @@
+# Docker 环境专用配置（通过 SPRING_PROFILES_ACTIVE=docker 激活）
+# 只覆盖"容器内有差异"的地址类配置，其余继承 application.yaml
+spring:
+  datasource:
+    # 容器访问宿主机 MySQL 用 host.docker.internal；MySQL 数据不动，仍在宿主机
+    url: jdbc:mysql://host.docker.internal:3306/hmdp?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+  redis:
+    # 同一 compose 网络内，用服务名互访（Docker 内置 DNS 解析成容器 IP）
+    host: redis
+    port: 6379
+    password: root
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+
+# RedissonConfig 读的是 redisson.address，占位符解析取的是主配置原值，
+# 因此这里直接覆盖为服务名（不能只覆盖 spring.redis.host）
+redisson:
+  address: redis://redis:6379
+
+# Agent 微服务地址：容器内 127.0.0.1 指向 app 自己，必须用 compose 服务名
+agent:
+  base-url: http://agent:8000
+
+hmdp:
+  # 图片目录：宿主机 nginx 的 html/hmdp/imgs 挂到容器内这个路径
+  image-upload-dir: /app/imgs/
+
+logging:
+  level:
+    com.yanxi: info

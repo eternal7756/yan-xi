@@ -1,0 +1,14 @@
+# 注意：langchain 1.0 起已移除老式 AgentExecutor / create_tool_calling_agent，
+# 本项目的 Agent 编排改用同生态的 LangGraph（create_react_agent），故必须装 langgraph。
+langchain>=1.0
+langchain-community>=0.4
+langchain-chroma>=1.0
+chromadb>=0.5
+langgraph>=1.0
+langgraph-checkpoint-redis>=0.5.2,<1.0
+zhipuai>=2.0
+fastapi>=0.110
+uvicorn>=0.30
+python-dotenv>=1.0
+httpx>=0.27
+pydantic>=2.0

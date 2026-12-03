@@ -1,0 +1,29 @@
+# ===== 密钥与环境（绝对不能进仓库）=====
+.env
+.env.local
+*.env
+!*.env.example
+
+# ===== Java =====
+backend/target/
+backend/.idea/
+*.iml
+
+# ===== Python =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ===== 向量库（体积大且可重建；本仓库保留已构建的 chroma_db 供开箱即用）=====
+# chroma_db 特意不忽略
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ===== 日志 =====
+*.log
